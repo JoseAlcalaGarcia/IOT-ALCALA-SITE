@@ -54,8 +54,13 @@ async function openPurchase(client) {
     if (!allVehicles.length) throw new Error("No hay vehículos disponibles para adquisición.");
     modal(`Adquisición · ${client.nombre}`, `<label>Vehículo<select name="vehiculo" required>${allVehicles.map(vehicle => `<option value="${esc(vehicle.id_vehiculo)}">${esc(vehicle.nombre)}</option>`).join("")}</select></label><div class="payment-choice"><button type="button" class="admin-btn pay" data-pay="tarjeta">Tarjeta</button><button type="button" class="admin-btn pay" data-pay="efectivo">Efectivo</button></div>`, "Concretar compra", async form => {
       const vehicleId = Number(form.get("vehiculo"));
-      // El endpoint recibe el username validado y guardado en la sesión de login.
-      const result = await adminApi.purchase(session.usu_id, vehicleId);
+      // La compra debe asociarse al cliente seleccionado en la tabla admin/clientes,
+      // no al usuario administrador que inició sesión.
+      const clientId = Number(client.usu_id);
+      if (!Number.isInteger(clientId) || clientId <= 0) {
+        throw new Error("El cliente seleccionado no contiene un usu_id válido.");
+      }
+      const result = await adminApi.purchase(clientId, vehicleId);
       await refreshAdminData();
       notice(result?.mensaje || "Adquisición registrada correctamente.");
     });
