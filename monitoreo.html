@@ -68,6 +68,6 @@
     </section>
     <footer>Desarrollado por Alcalá García José Luis · 2026</footer>
   </main>
-  <script type="module" src="./assets/js/monitoring/monitoring.main.js"></script>
+  <script type="module">import {guardPage,getSession} from './assets/js/auth/session.js';const s=guardPage();if(s&&!s.guest){const n=document.querySelector('.app-nav');if(n&&!n.querySelector('[href="./admin.html"]')){const a=document.createElement('a');a.href='./admin.html';a.textContent='Administración';n.append(a)}}</script><script type="module" src="./assets/js/monitoring/monitoring.main.js"></script>
 </body>
 </html>

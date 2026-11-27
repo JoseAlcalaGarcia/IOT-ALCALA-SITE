@@ -37,7 +37,7 @@ export function onSocketMessage(event, demo, movement, onMonitoringEvent = () =>
       movement?.setLocked(false);
       restoreDemoControls(data.mensaje || "DEMO finalizada según el servidor.");
       logActivity("Control manual habilitado nuevamente.", "ok");
-    } else if (message.accion === "cancelada") {
+    } else if (message.accion === "cancelada" || message.accion === "detenida") {
       demo?.cancelled(data.id_demo);
       movement?.setLocked(false);
       restoreDemoControls("DEMO cancelada según el servidor.");
@@ -58,5 +58,8 @@ function restoreDemoControls(message) {
   const state = document.getElementById("demo-state");
   if (select) select.disabled = false;
   if (start) start.disabled = !select?.value;
+  const cancel = document.getElementById("demo-cancel");
+  if (cancel) cancel.disabled = true;
+  document.querySelectorAll("#command-buttons button,#stop-button,#joystick").forEach(el => { el.disabled = false; el.removeAttribute("aria-disabled"); });
   if (state) state.textContent = message;
 }
