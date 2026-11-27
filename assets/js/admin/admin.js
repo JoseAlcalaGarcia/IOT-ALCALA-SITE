@@ -55,7 +55,7 @@ async function openPurchase(client) {
     modal(`Adquisición · ${client.nombre}`, `<label>Vehículo<select name="vehiculo" required>${allVehicles.map(vehicle => `<option value="${esc(vehicle.id_vehiculo)}">${esc(vehicle.nombre)}</option>`).join("")}</select></label><div class="payment-choice"><button type="button" class="admin-btn pay" data-pay="tarjeta">Tarjeta</button><button type="button" class="admin-btn pay" data-pay="efectivo">Efectivo</button></div>`, "Concretar compra", async form => {
       const vehicleId = Number(form.get("vehiculo"));
       // El endpoint recibe el username validado y guardado en la sesión de login.
-      const result = await adminApi.purchase(session.usuario, vehicleId);
+      const result = await adminApi.purchase(session.usu_id, vehicleId);
       await refreshAdminData();
       notice(result?.mensaje || "Adquisición registrada correctamente.");
     });
@@ -134,7 +134,16 @@ function renderClientDemos(vehicle, demos, error = null) {
   });
   bindRows("tbody tr", demo => selectDemo(demo), demos);
   root.querySelectorAll(".delete-demo").forEach(button => button.addEventListener("click", event => {
-    event.stopPropagation(); confirmDelete(`¿Está seguro de borrar ${button.dataset.name}?`, async () => { await adminApi.deleteDemo(button.dataset.id); await selectAcquisition(selectedAcq); notice("Demo eliminada."); });
+    event.stopPropagation(); confirmDelete(`¿Está seguro de borrar ${button.dataset.name}?`, async () => {
+      const demoId = String(button.dataset.id);
+      await adminApi.deleteDemo(demoId);
+      const refreshedDemos = list(await adminApi.acquisitionDemos(selectedAcq.adq_id));
+      if (refreshedDemos.some(demo => String(demo.dem_id) === demoId)) {
+        throw new Error("La API aceptó la solicitud, pero el demo sigue registrado. El procedimiento sp_eliminar_demo no lo eliminó o recibió un identificador que no corresponde.");
+      }
+      renderClientDemos(selectedAcq, refreshedDemos);
+      notice("Demo eliminada correctamente.");
+    });
   }));
 }
 async function selectDemo(demo) {
