@@ -32,7 +32,7 @@ La API y WSS se configuran como públicos según la confirmación del contrato d
 - DETENER reemplaza cualquier intención pendiente.
 - Joystick y botones usan el mismo `MovementManager`.
 - Durante una DEMO se bloquean los controles manuales. Se liberan al recibir `demo/finalizada` o `demo/cancelada`.
-- El botón CANCELAR DEMO permanece deshabilitado: el contrato proporcionado no documenta una ruta de cancelación.
+- CANCELAR DEMO se habilita al detectar la ejecución por WSS y solicita `POST /api/demos/detener`; el bloqueo de controles se libera al recibir confirmación WSS de finalización o detención.
 
 ## Vista MONITOREO
 
@@ -49,7 +49,7 @@ La API y WSS se configuran como públicos según la confirmación del contrato d
 
 - **WSS:** refleja el estado de la conexión WebSocket.
 - **API REST:** refleja si alguna consulta REST utilizada por la vista responde. No es una prueba de los 21 servicios ni un endpoint de salud general.
-- **RDS:** permanece como `Sin verificar`; no se proporcionó una ruta de diagnóstico de base de datos.
+- **RDS:** consulta `GET /api/estado/basedatos` en CONTROL y MONITOREO, reflejando el estado de conexión devuelto por la API.
 
 No se implementan endpoints de salud, parámetros de historial, autenticación ni cancelación DEMO que no estén presentes en el contrato proporcionado.
 

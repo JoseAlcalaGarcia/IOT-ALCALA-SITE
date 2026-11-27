@@ -6,10 +6,10 @@
 - T05 cambio rápido de dirección: detener anterior y activar siguiente.
 - T06 DETENER: prioridad sobre movimiento manual.
 - T07 DEMO: POST de ejecución y eventos WSS.
-- T08 cancelar DEMO: no disponible, no simular éxito.
+- T08 cancelar DEMO: botón disponible al detectar una demo activa por WSS y solicita `POST /api/demos/detener`.
 - T09 caída WSS: reconexión progresiva.
 - T10 fallo REST: API no disponible.
-- T11 RDS: sin verificar.
+- T11 RDS: consultar `GET /api/estado/basedatos` en CONTROL y MONITOREO; reflejar `conectado=true`.
 - T12 GitHub Pages subruta: favicon, CSS y módulos cargan.
 - T13 teclado: flechas y Escape/espacio.
 - T14 botón de movimiento: primer clic activa y cambia a verde solo tras respuesta HTTP satisfactoria.
@@ -60,3 +60,16 @@
 - T29: CONTROL en móvil horizontal (844×390): joystick, movimientos y DEMO se distribuyen en tres columnas sin invadir otros paneles.
 - T30: MONITOREO en móvil vertical: indicadores compactos; no aparece el texto explicativo de REST/RDS; tabla ajustada al ancho disponible.
 - T31: MONITOREO en móvil horizontal (844×390): tarjetas de estado y tabla se mantienen dentro del viewport sin scroll horizontal ni superposición.
+
+
+## Correcciones de Administración y sesión
+- T36: entrar como invitado y verificar que se consulta y muestra el estado real de RDS, sin ocultarlo por rol.
+- T37: una DEMO iniciada por otra sesión genera `demo/ejecutar_movimiento`; habilita CANCELAR DEMO y bloquea los controles restantes.
+- T38: cancelar DEMO como invitado o usuario; el endpoint se solicita y el evento WSS `detenida` libera controles.
+- T39: administrador: el módulo API se importa sin error de sintaxis; seleccionar un vehículo, cargar sus demos y abrir los movimientos de un demo.
+- T40: compra: confirmar adquisición manda el username guardado en la sesión y el id de vehículo; errores HTTP se muestran en el modal y éxito se confirma en pantalla.
+- T41: cliente: mostrar solo vehículos de `usuarios/{usu_id}/vehiculos`; seleccionar uno muestra sus demos; regresar vuelve a vehículos.
+- T42: cliente: crear demo con `adq_id`; eliminar demo requiere confirmación y refresca la tabla.
+- T43: cliente: abrir movimientos de demo; agregar movimiento con comando, duración y pausa enteros; eliminar movimiento requiere confirmación y refresca la tabla.
+- T44: tablas y formularios permiten scroll propio cuando el contenido supera el área; la página completa mantiene `overflow:hidden` y no presenta scroll.
+- T45: resolver `id_vehiculo` para comandos desde el catálogo cuando la respuesta de vehículos de usuario no lo incluye; si no hay coincidencia única, mostrar error y no mandar un ID supuesto.

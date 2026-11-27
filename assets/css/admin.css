@@ -6,3 +6,12 @@
 .payment-choice{display:flex;gap:8px}.payment-choice .pay{flex:1}.payment-choice .pay.selected{border-color:var(--accent);background:#364967;box-shadow:0 0 0 2px #f2b54455}
 /* Modal de registro compacto en dos columnas para evitar scroll en móvil. */
 .admin-modal form:has(input[name="apellido1"]){grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}.admin-modal form:has(input[name="apellido1"]) label:nth-child(1),.admin-modal form:has(input[name="apellido1"]) label:nth-child(4),.admin-modal form:has(input[name="apellido1"]) label:nth-child(7),.admin-modal form:has(input[name="apellido1"]) .modal-error,.admin-modal form:has(input[name="apellido1"]) .modal-actions{grid-column:1/-1}.admin-modal label{display:grid;gap:3px}.admin-modal input,.admin-modal select{height:34px}.admin-modal form:has(input[name="apellido1"]) input{height:31px}@media(max-height:600px){.admin-modal{padding:8px;gap:4px;max-height:94dvh}.admin-modal form{gap:3px}.admin-modal input,.admin-modal select{height:26px;padding:4px;font-size:.7rem}.admin-modal form:has(input[name="apellido1"]) input{height:25px}.admin-modal .modal-actions button{min-height:24px;padding:3px 7px}}
+/* Ajustes solicitados: scroll limitado a tablas y formularios emergentes. */
+.admin-root{position:relative}
+.admin-table-wrap{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.admin-table-wrap table{min-width:100%}
+.admin-modal form{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.admin-notice{position:fixed!important;z-index:50;top:12px;left:50%;transform:translateX(-50%);width:min(92vw,420px);border:1px solid #2aa86b;border-radius:10px;background:#123c2c;color:#e9fff2;padding:10px 14px;margin:0;box-shadow:0 8px 24px #0006;pointer-events:none}
+.admin-notice.error{border-color:#bd6565;background:#49272b;color:#ffe9e9}
+.admin-table-wrap::-webkit-scrollbar,.admin-modal form::-webkit-scrollbar{width:6px;height:6px}
+.admin-table-wrap::-webkit-scrollbar-thumb,.admin-modal form::-webkit-scrollbar-thumb{background:#465a75;border-radius:8px}
