@@ -190,3 +190,6 @@ Para evolucionar hacia un gemelo digital, incorporar encoders, sensores de ángu
 ### Alias de voz (revisión 13)
 
 LUZ conserva el mismo código lógico 9. Encender solicita activación; apagar desactiva únicamente LUZ iniciada por esta sesión de voz, sin activar otro movimiento. Las órdenes negativas o combinadas se rechazan.
+
+### Revisión 15
+La cinemática se integra directamente en scene.js para evitar una dependencia de carga adicional. El renderizado inicia antes de conectar WSS.
