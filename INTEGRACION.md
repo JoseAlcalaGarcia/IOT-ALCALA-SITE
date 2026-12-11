@@ -16,3 +16,6 @@ Se invierten Beta y Alpha para desplazamiento; Gamma no cambia. Selector de modo
 
 ## Revisión 6
 Brazo: umbral relativo de 8 grados, cambiar modo ya no deshabilita el envío. El estado registrado activo bloquea el armado; el administrador puede solicitar su detención explícita antes de armar. No se envían comandos automáticamente al conectar. Voz: usa el servicio Render existente https://voz-iot-api.onrender.com/voice/interpret, token auxiliar manual, Gemini/Groq, confirmación y pulso máximo 2 s. Mantener claves de proveedores en Render; configurar CORS_ORIGINS con el origen del sitio. El frontend no constituye autorización de servidor. Pruebas reales pendientes; la detención por navegador no garantiza seguridad ante pérdida de red.
+
+## Revisión 7
+Sensores: envío continuo tras habilitar, sin botón de pulsación sostenida. Se exige neutral estable antes del primer movimiento. DETENER, pérdida de orientación y salida deshabilitan el envío. La detención remota depende de disponibilidad HTTP.
