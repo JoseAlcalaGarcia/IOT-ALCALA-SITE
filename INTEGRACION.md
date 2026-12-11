@@ -10,3 +10,6 @@ Gestos: tolerancia angular ampliada, flexión menos restrictiva, proyección mí
 
 ## Revisión 4
 Pulgar individual en cuatro direcciones; dos palmas para SONIDO. Sensores: calibrar con pantalla arriba, umbrales 18°/25°, sin botones LUZ/SONIDO. Para transmitir: calibrar, conectar, habilitar envío como administrador, mantener pulsado en neutral hasta que se indique mover celular. Se informa el motivo de bloqueo HTTP. Pruebas sintéticas, no hardware ni AWS.
+
+## Revisión 5 — solo sensores
+Se invierten Beta y Alpha para desplazamiento; Gamma no cambia. Selector de modo brazo: Beta relativo menor a -18° EXCAVAR, mayor a +18° SOLTAR. El selector evita conflicto con avance y reversa; cambiar modo detiene y desarma. Calibrar, conectar, habilitar como administrador, mantener pulsado en neutral hasta que se indique mover. El módulo remoto de sensores es independiente del de gestos. POST de estado existente, recepción WSS y diagnóstico de bloqueo. Prueba local: `node tests/inercial-envio.mjs` (HTTP/WSS simulados, no AWS). No se verificó hardware real.
