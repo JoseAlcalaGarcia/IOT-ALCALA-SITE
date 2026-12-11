@@ -1,0 +1,1 @@
+import {getSession} from '../auth/session.js';const s=getSession(),nav=document.querySelector('.app-nav');if(nav&&s&&!s.guest&&[1,2].includes(Number(s.usu_rol))){for(const [href,label] of [['gestos.html','Gestos'],['inercial.html','Sensores']]){const a=document.createElement('a');a.href='./'+href;a.textContent=label;nav.append(a);}}
