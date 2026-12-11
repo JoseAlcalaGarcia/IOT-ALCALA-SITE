@@ -22,19 +22,19 @@ export function onSocketMessage(event, demo, movement, onMonitoringEvent = () =>
     if (message.accion === "ejecutar_movimiento") {
       demo?.observeRunning(data.id_demo);
       movement?.setLocked(true);
-      lockDemoControls(true);
+      if(demo||movement)lockDemoControls(true);
       const state = document.getElementById("demo-state");
-      if (state) state.textContent = `DEMO ${data.id_demo} en ejecución. Solo está disponible Cancelar DEMO.`;
+      if (state&&(demo||movement)) state.textContent = `DEMO ${data.id_demo} en ejecución. Solo está disponible Cancelar DEMO.`;
       logActivity(`DEMO ${data.id_demo}: orden ${data.orden}, comando ${data.id_comando}`);
     } else if (message.accion === "finalizada") {
       demo?.finish(data.id_demo, data.mensaje);
       movement?.setLocked(false);
-      lockDemoControls(false, data.mensaje || "DEMO finalizada según el servidor.");
+      if(demo||movement)lockDemoControls(false, data.mensaje || "DEMO finalizada según el servidor.");
       logActivity("Control manual habilitado nuevamente.", "ok");
     } else if (message.accion === "cancelada" || message.accion === "detenida") {
       demo?.cancelled(data.id_demo);
       movement?.setLocked(false);
-      lockDemoControls(false, "DEMO cancelada según el servidor.");
+      if(demo||movement)lockDemoControls(false, "DEMO cancelada según el servidor.");
       logActivity("Control manual habilitado nuevamente.", "ok");
     } else if (message.accion === "detener") {
       logActivity("El servidor recibió la solicitud de detener la DEMO.", "warn");

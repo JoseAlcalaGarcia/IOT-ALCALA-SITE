@@ -1,3 +1,5 @@
+import {getSession} from '../auth/session.js';
+const real=()=>{const s=getSession();return !!s&&!s.guest&&Number(s.usu_rol)===1};
 import { commandsApi } from "../api/commands.api.js";
 import { logActivity } from "../utils/dom.js";
 import { friendlyError } from "../utils/errors.js";
@@ -93,6 +95,7 @@ export class MovementManager {
   }
 
   async reconcile() {
+    if(!real()){this.active=this.desired;logActivity(this.active?`SIMULACIÓN LOCAL: ${this.active.nombre} (sin envío)` : "SIMULACIÓN LOCAL: detenido", "warn");this.notify();return true;}
     this.busy = true;
     this.notify();
     try {
@@ -135,6 +138,7 @@ export class MovementManager {
 
   // Sincronización con eventos estado_vehiculo del WebSocket.
   syncFromServer(idCommand, connected) {
+    if(!real())return;
     const id = Number(idCommand);
     if (connected) {
       const command = this.commands.find(c => Number(c.id_comando) === id);

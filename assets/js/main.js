@@ -1,3 +1,4 @@
+import {guardPage,getSession,logout} from './auth/session.js';
 import { commandsApi } from "./api/commands.api.js";
 import { demosApi } from "./api/demos.api.js";
 import { asList, validCommand, validDemo } from "./utils/validators.js";
@@ -16,12 +17,16 @@ import { startApiCheck } from "./controllers/connectivity.controller.js";
 import { markCurrentView } from "./navigation/navigation.js";
 
 async function init() {
+  const session=guardPage();if(!session)return;
+  const real=!session.guest&&Number(session.usu_rol)===1;
+  if(!real)document.querySelector("header .muted").textContent="SIMULACIÓN LOCAL · sin control físico";
   markCurrentView();
   const movement = new MovementManager(state => updateCommandButtons(state));
   const demo = new DemoManager();
 
   setStatus("rds", "unknown");
-  new SocketClient(demo, status => setStatus("websocket", status), movement).connect();
+  const socket=new SocketClient(real?demo:null, status => setStatus("websocket", status), real?movement:null);socket.connect();
+  document.getElementById("logout")?.addEventListener("click",async()=>{if(real)await movement.stop().catch(()=>{});socket.disconnect();logout();});
   startApiCheck();
   bindJoystick(movement);
   bindStop(movement);

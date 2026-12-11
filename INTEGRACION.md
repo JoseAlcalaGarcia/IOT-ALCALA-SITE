@@ -22,3 +22,6 @@ Sensores: envío continuo tras habilitar, sin botón de pulsación sostenida. Se
 
 ## Revisión 10
 Voz: catálogo determinista, Groq transcribe sin segunda llamada, Gemini transcribe JSON. Modelo 3D procedural de solo lectura mediante Three.js CDN; requiere WebGL e internet. No mide posición física. Reconexión no reproduce órdenes; requiere habilitar de nuevo.
+
+## Revisión 11
+Navegación compartida con iconos y salida; simulación local para cliente/invitado, sin POST de movimiento. El cliente conserva administración de sus adquisiciones y demos personales. El modelo 3D sigue siendo lectura WSS. Protección de frontend únicamente; falta autorización en FastAPI.
