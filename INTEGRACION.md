@@ -4,3 +4,6 @@ Se reutilizan CONFIG, commandsApi y request; el receptor WSS específico filtra 
 
 ## Correcciones de reconocimiento
 Direcciones según vista espejo; geometría 3D de articulaciones. Orientación independiente de aceleración; diagnóstico de muestras y estimación de gravedad cuando falta aceleración lineal. Pruebas sintéticas: node --experimental-default-type=module tests/correcciones.mjs. Pendiente validar cámara y teléfono reales.
+
+### Revisión 3
+Gestos: tolerancia angular ampliada, flexión menos restrictiva, proyección mínima y estabilidad de 350 ms. Sensores: escucha de orientación absoluta y respaldo por gravedad (aceleración incluyendo gravedad menos aceleración lineal, si existe); giro relativo integrado desde rotationRate.alpha cuando está disponible. Recalibrar si cambia la fuente. Sin gravedad ni orientación no se puede estimar inclinación; sin giro no se puede estimar rotación horizontal. Los signos y la deriva requieren prueba física. No se modifican API, permisos ni firmware.
