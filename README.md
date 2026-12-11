@@ -1,6 +1,6 @@
 # Control_Vehiculo · Excavadora IoT Alcalá
 
-Revisión 12 · Aplicación web modular para controlar, monitorear y representar virtualmente una excavadora 970 TOP. HTML5, CSS, JavaScript ES modules, MediaPipe Tasks Vision y Three.js. El sitio es estático; la API FastAPI, MySQL/RDS, firmware ESP8266 y servicio de voz son proyectos externos.
+Revisión 13 · Aplicación web modular para controlar, monitorear y representar virtualmente una excavadora 970 TOP. HTML5, CSS, JavaScript ES modules, MediaPipe Tasks Vision y Three.js. El sitio es estático; la API FastAPI, MySQL/RDS, firmware ESP8266 y servicio de voz son proyectos externos.
 
 ## Arquitectura
 
@@ -41,7 +41,7 @@ Abrir `http://localhost:5500/login.html`. No abrir HTML con `file://`. El inicio
 | `assets/js/inercial/config.js` | Umbrales de orientación y estabilidad |
 | `assets/js/gestos/config.js` | MediaPipe 0.10.14, modelo de manos, confianza |
 | `assets/js/voz/config.js` | Render `https://voz-iot-api.onrender.com/voice/interpret` |
-| `assets/js/modelo/bucket-motion.js` | Velocidad visual de pala: π/2 rad/s |
+| `assets/js/modelo/bucket-motion.js` | Ciclo coordinado de ambos brazos: 4 s |
 
 No introducir claves Gemini/Groq en el frontend. Configurarlas en las variables de entorno del servicio `voz_iot` en Render. El token auxiliar se introduce en la página de voz. CORS de ambos servicios debe permitir el origen HTTPS del sitio. El token público de la API principal permanece vacío en esta versión.
 
@@ -72,13 +72,13 @@ Los códigos siguientes son lógicos/históricos; se consulta el ID real para en
 |---:|---|---|---|---|
 | 1 | AVANZAR | Índice arriba | β < −18° | avanza, avanzar, marcha adelante |
 | 2 | RETROCEDER | Índice abajo | β > 18° | retrocede, reversa, marcha atrás |
-| 3 | GIRO_DERECHA | Índice derecha | γ > 18° | giro derecha, gira a la derecha |
-| 4 | GIRO_IZQUIERDA | Índice izquierda | γ < −18° | giro izquierda, gira a la izquierda |
+| 3 | GIRO_DERECHA | Índice derecha | γ > 18° | giro derecha, gira a la derecha, vuelta a la derecha |
+| 4 | GIRO_IZQUIERDA | Índice izquierda | γ < −18° | giro izquierda, gira a la izquierda, vuelta a la izquierda |
 | 5 | ROTAR_DERECHA | Pulgar derecha | α < −25° | rota derecha, rotar a la derecha |
 | 6 | ROTAR_IZQUIERDA | Pulgar izquierda | α > 25° | rota izquierda, rotar a la izquierda |
 | 7 | EXCAVAR | Pulgar abajo | Brazo: β < −8° | excava, excavar, baja el brazo |
 | 8 | SOLTAR | Pulgar arriba | Brazo: β > 8° | suelta, soltar, sube el brazo |
-| 9 | LUZ | Una palma abierta | No disponible | luz, enciende la luz |
+| 9 | LUZ | Una palma abierta | No disponible | luz, activa luz, apaga luz |
 | 10 | SONIDO | Dos palmas abiertas | No disponible | sonido, toca la bocina |
 | — | DETENER | Puño o gesto inválido | Neutral / DETENER | detener, alto, stop |
 | 11 | DEMO_DEFECTO | No disponible | No disponible | No disponible |
@@ -134,13 +134,13 @@ Three.js 0.169.0 mediante CDN. Geometría procedural aproximada de la excavadora
 | AVANZAR / RETROCEDER | Traslación y orugas |
 | GIRO_DERECHA / GIRO_IZQUIERDA | Giro de la base |
 | ROTAR_DERECHA / ROTAR_IZQUIERDA | Rotación de la carrocería superior |
-| EXCAVAR | Giro continuo de la pala alrededor de su articulación local Z |
-| SOLTAR | Mismo giro en sentido contrario |
+| EXCAVAR | Ciclo coordinado del brazo principal y secundario |
+| SOLTAR | Mismo ciclo en sentido contrario |
 | LUZ | Emisión amarilla del foco |
 | SONIDO | Texto, sin audio |
 | Desactivación / desconexión | Detiene la animación activa |
 
-La pala conserva el ángulo al detenerse y al invertir el sentido; una vuelta dura aproximadamente cuatro segundos. El brazo permanece fijo durante esos dos comandos. El giro completo es una decisión visual solicitada, no una afirmación del rango mecánico físico; puede atravesar geometrías porque no hay simulación de colisiones. El modelo filtra eventos por vehículo, no reconstruye órdenes perdidas ni mide posición. La latencia y sincronización física no se han medido.
+Ambos brazos conservan su posición al detenerse y al invertir el sentido; el ciclo dura aproximadamente cuatro segundos. El cucharón gris permanece fijo respecto al brazo secundario. La trayectoria es una aproximación visual, sin simulación de colisiones ni calibración mecánica. El modelo filtra eventos por vehículo, no reconstruye órdenes perdidas ni mide posición. La latencia y sincronización física no se han medido.
 
 ## Organización
 
@@ -166,7 +166,7 @@ assets/
 
 ## Publicación y mantenimiento
 
-Publicar la raíz del repositorio Control_Vehiculo en GitHub Pages. Conservar `.git` local y usar `git status`, `git add .`, `git commit -m "Actualizar modelo y documentación"`, `git push origin main` (o la rama configurada). Para esta revisión no se requiere actualizar Render, FastAPI, RDS ni firmware. Si se modifica el backend de voz en el futuro, publicar su repositorio separado y verificar el commit desplegado en Render. No subir `.env`, claves ni respaldos de datos privados.
+Publicar la raíz del repositorio Control_Vehiculo en GitHub Pages. Conservar `.git` local y usar `git status`, `git add .`, `git commit -m "Actualizar modelo y documentación"`, `git push origin main` (o la rama configurada). Para esta revisión actualizar también el repositorio voz_iot y verificar el commit desplegado en Render. No se requiere modificar FastAPI principal, RDS ni firmware. No subir `.env`, claves ni respaldos de datos privados.
 
 ## Pruebas
 
@@ -179,10 +179,14 @@ node --experimental-default-type=module tests/inercial-envio.mjs
 node --experimental-default-type=module tests/permisos.mjs
 ```
 
-Las pruebas son sintéticas o simuladas. Consultar `tests/test-cases.md` para comprobaciones manuales. Validar en móvil y escritorio, verificar permisos, comprobar WSS y observar que la pala gira en sentidos opuestos y se detiene conservando su posición. No usar hardware conectado hasta verificar parada física y exclusión entre controladores.
+Las pruebas son sintéticas o simuladas. Consultar `tests/test-cases.md` para comprobaciones manuales. Validar en móvil y escritorio, verificar permisos, comprobar WSS y observar que ambos brazos recorren el ciclo en sentidos opuestos y conservan su posición al detenerse. No usar hardware conectado hasta verificar parada física y exclusión entre controladores.
 
 ## Seguridad, límites y mejoras
 
 El bloqueo por rol del frontend no es autorización del servidor: FastAPI debe validar identidad, rol y acceso al vehículo en cada operación y conexión WSS. La pérdida de red puede impedir enviar OFF; se necesita watchdog en firmware, parada física independiente, arbitraje de control y caducidad de órdenes. No confiar en la simulación como garantía de seguridad. Las páginas intentan ajustar el contenido al viewport; comprobar desbordamientos en dispositivos reales.
 
 Para evolucionar hacia un gemelo digital, incorporar encoders, sensores de ángulo en articulaciones, IMU y sensores de distancia, publicar telemetría con timestamps, medir latencia extremo a extremo y ajustar velocidades, límites y cinemática del modelo. El realismo visual no equivale a sincronización física.
+
+### Alias de voz (revisión 13)
+
+LUZ conserva el mismo código lógico 9. Encender solicita activación; apagar desactiva únicamente LUZ iniciada por esta sesión de voz, sin activar otro movimiento. Las órdenes negativas o combinadas se rechazan.

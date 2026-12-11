@@ -28,3 +28,6 @@ Navegación compartida con iconos y salida; simulación local para cliente/invit
 
 ## Revisión 12
 README consolidado como referencia vigente (las secciones anteriores son históricas). EXCAVAR/SOLTAR giran la pala continuamente alrededor de su articulación local Z en sentidos opuestos; el brazo queda fijo, una vuelta visual tarda cuatro segundos. Al desactivar se conserva el ángulo. Sin cambios en otros módulos. Prueba: `node --experimental-default-type=module tests/modelo-pala.mjs`. Renderizado real pendiente.
+
+## Revisión 14
+EXCAVAR y SOLTAR recorren un ciclo coordinado de ambos brazos en sentidos opuestos; el cucharón permanece fijo respecto al brazo secundario. Se sustituye el giro independiente de la revisión 12.

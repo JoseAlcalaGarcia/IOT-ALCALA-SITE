@@ -1,8 +1,7 @@
-// Visual rotation only, around the existing bucket hinge (local Z axis).
-export const BUCKET_SPEED = Math.PI / 2; // radians/s: one turn in four seconds
-export function bucketAngle(angle, command, dt) {
+// Coordinated boom/stick cycle; bucket stays fixed in stick coordinates.
+export const CYCLE_SPEED = Math.PI / 2;
+export function armMotion(phase, command, dt) {
   const direction = command === 'EXCAVAR' ? 1 : command === 'SOLTAR' ? -1 : 0;
-  if (!direction || !Number.isFinite(dt) || dt <= 0) return angle;
-  const turn = 2 * Math.PI;
-  return ((angle + direction * BUCKET_SPEED * dt) % turn + turn) % turn;
+  if (direction && Number.isFinite(dt) && dt > 0) phase = ((phase + direction * CYCLE_SPEED * dt) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI);
+  return {phase, boom: -.25*Math.sin(phase), stick: -.42*(1-Math.cos(phase)), bucket: 0};
 }

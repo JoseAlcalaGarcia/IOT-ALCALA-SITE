@@ -1,4 +1,4 @@
-import {aliases,normalize} from './catalog.js';
+import {aliases,normalize,lightOff} from './catalog.js';
 import {setup,$,names} from './remote.js';
 import {AudioManager} from './audio-manager.js';
 import {interpret} from './ai-client.js';
@@ -17,7 +17,7 @@ if(remote){
  if(p.valido!==true||aliases[normalize(p.transcripcion)]!==p.codigo||!Number.isInteger(p.codigo)||p.codigo<0||p.codigo>10){status('Orden rechazada; conexión y envío sin cambios');return;}
  if(p.codigo===0){cancel();return;}
  if(!remote.isArmed()){status('Reconocido: '+names[p.codigo-1]+'; envío no habilitado');return;}
- clearTimeout(watchdog);watchdog=setTimeout(cancel,30000);await remote.emit(names[p.codigo-1]);if(g===generation)status(remote.isArmed()?'Orden solicitada; verifica HTTP y WSS':'Envío bloqueado o fallido');
+ clearTimeout(watchdog);watchdog=setTimeout(cancel,30000);await remote.emit(names[p.codigo-1],p.codigo===9&&lightOff.has(normalize(p.transcripcion)));if(g===generation)status(remote.isArmed()?'Orden solicitada; verifica HTTP y WSS':'Envío bloqueado o fallido');
  }catch(e){if(g===generation){status('Error de voz: '+e.message+'; verifica conexión y envío');}}finally{if(g===generation)busy=false;}}
  $('finish').onclick=finish;
 }
