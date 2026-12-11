@@ -6,4 +6,4 @@ export function classify(r,c=config){if(!r)return 'STOP';const a=[];if(Math.abs(
 export const neutral=(r,c=config)=>!!r&&Math.abs(r.beta)<=c.dead&&Math.abs(r.gamma)<=c.dead&&Math.abs(r.alpha)<=c.yawDead;
 export function vertical(a,o){if(!a||!o||!valid(a.x,a.y,a.z,o.beta,o.gamma))return null;const b=o.beta*Math.PI/180,g=o.gamma*Math.PI/180;return -Math.cos(b)*Math.sin(g)*a.x+Math.sin(b)*a.y+Math.cos(b)*Math.cos(g)*a.z;}
 
-export function classifyArm(r,c=config){return !r||Math.abs(r.beta)<=c.dead?'STOP':r.beta<0?'EXCAVAR':'SOLTAR';}
+export function classifyArm(r,c=config){return !r||Math.abs(r.beta)<=(c.armDead??8)?'STOP':r.beta<0?'EXCAVAR':'SOLTAR';}

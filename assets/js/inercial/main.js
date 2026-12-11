@@ -11,7 +11,7 @@ if(remote){
  $('start').onclick=async()=>{off();try{await sensors.start();status.textContent='Esperando muestras';}catch(e){status.textContent=e.message;}};
  $('off').onclick=off;
  $('cal').onclick=()=>{stop();remote.disarm();const t=performance.now();n=sensors.o&&t-sensors.o.t<500&&Math.abs(sensors.o.beta)<18&&Math.abs(sensors.o.gamma)<18?{...sensors.o}:null;filtered=null;$('gesture').textContent=n?'Calibrado':'Coloca la pantalla hacia arriba y espera datos válidos';};
- mode.onchange=()=>{stop();remote.disarm();filtered=null;};
+ mode.onchange=()=>{stop();filtered=null;};
  hold.onpointerdown=e=>{e.preventDefault();if(!remote.isArmed()){ $('http').textContent='Conecta API/WSS y habilita envío como administrador';return;}if(!n){$('http').textContent='Calibra primero';return;}hold.setPointerCapture(e.pointerId);remote.emit('STOP');ctl.hold(performance.now());$('http').textContent='Mantén pulsado en posición neutral';};
  for(const k of ['pointerup','pointercancel','lostpointercapture'])hold.addEventListener(k,stop);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)off();});window.addEventListener('blur',stop);window.addEventListener('pagehide',off);$('stop').addEventListener('click',stop);
@@ -22,6 +22,7 @@ if(remote){
  filtered=filtered?{alpha:filtered.alpha+.25*delta(r.alpha,filtered.alpha),beta:filtered.beta+.25*(r.beta-filtered.beta),gamma:filtered.gamma+.25*(r.gamma-filtered.gamma)}:r;
  const arm=mode.value==='arm',v=arm?classifyArm(filtered):classify(filtered),isNeutral=arm?classifyArm(r)==='STOP'&&v==='STOP':neutral(r)&&neutral(filtered);
  if(ctl.held&&!remote.isArmed()){stop();}
+ if(ctl.held&&!ctl.armed)$('hold-status').textContent=isNeutral?'Estabilizando neutral':'Regresa a neutral';else $('hold-status').textContent=ctl.armed?'Control activo':'Pulsa y mantén para transmitir';
  hold.textContent=ctl.armed?'Mover celular (mantén pulsado)':ctl.held?'Espera en posición neutral':'Mantener para mover';
  $('gesture').textContent=`${v} · α ${o.alpha===null?'N/D':r.alpha.toFixed(0)+'°'} β ${r.beta.toFixed(0)}° γ ${r.gamma.toFixed(0)}°`;
  ctl.update({t,valid:true,neutral:isNeutral,gesture:v,busy:false,shake:null,manual:null});

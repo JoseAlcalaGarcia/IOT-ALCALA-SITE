@@ -13,3 +13,6 @@ Pulgar individual en cuatro direcciones; dos palmas para SONIDO. Sensores: calib
 
 ## Revisión 5 — solo sensores
 Se invierten Beta y Alpha para desplazamiento; Gamma no cambia. Selector de modo brazo: Beta relativo menor a -18° EXCAVAR, mayor a +18° SOLTAR. El selector evita conflicto con avance y reversa; cambiar modo detiene y desarma. Calibrar, conectar, habilitar como administrador, mantener pulsado en neutral hasta que se indique mover. El módulo remoto de sensores es independiente del de gestos. POST de estado existente, recepción WSS y diagnóstico de bloqueo. Prueba local: `node tests/inercial-envio.mjs` (HTTP/WSS simulados, no AWS). No se verificó hardware real.
+
+## Revisión 6
+Brazo: umbral relativo de 8 grados, cambiar modo ya no deshabilita el envío. El estado registrado activo bloquea el armado; el administrador puede solicitar su detención explícita antes de armar. No se envían comandos automáticamente al conectar. Voz: usa el servicio Render existente https://voz-iot-api.onrender.com/voice/interpret, token auxiliar manual, Gemini/Groq, confirmación y pulso máximo 2 s. Mantener claves de proveedores en Render; configurar CORS_ORIGINS con el origen del sitio. El frontend no constituye autorización de servidor. Pruebas reales pendientes; la detención por navegador no garantiza seguridad ante pérdida de red.
