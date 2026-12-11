@@ -7,3 +7,6 @@ Direcciones según vista espejo; geometría 3D de articulaciones. Orientación i
 
 ### Revisión 3
 Gestos: tolerancia angular ampliada, flexión menos restrictiva, proyección mínima y estabilidad de 350 ms. Sensores: escucha de orientación absoluta y respaldo por gravedad (aceleración incluyendo gravedad menos aceleración lineal, si existe); giro relativo integrado desde rotationRate.alpha cuando está disponible. Recalibrar si cambia la fuente. Sin gravedad ni orientación no se puede estimar inclinación; sin giro no se puede estimar rotación horizontal. Los signos y la deriva requieren prueba física. No se modifican API, permisos ni firmware.
+
+## Revisión 4
+Pulgar individual en cuatro direcciones; dos palmas para SONIDO. Sensores: calibrar con pantalla arriba, umbrales 18°/25°, sin botones LUZ/SONIDO. Para transmitir: calibrar, conectar, habilitar envío como administrador, mantener pulsado en neutral hasta que se indique mover celular. Se informa el motivo de bloqueo HTTP. Pruebas sintéticas, no hardware ni AWS.
