@@ -19,3 +19,6 @@ Brazo: umbral relativo de 8 grados, cambiar modo ya no deshabilita el envío. El
 
 ## Revisión 7
 Sensores: envío continuo tras habilitar, sin botón de pulsación sostenida. Se exige neutral estable antes del primer movimiento. DETENER, pérdida de orientación y salida deshabilitan el envío. La detención remota depende de disponibilidad HTTP.
+
+## Revisión 10
+Voz: catálogo determinista, Groq transcribe sin segunda llamada, Gemini transcribe JSON. Modelo 3D procedural de solo lectura mediante Three.js CDN; requiere WebGL e internet. No mide posición física. Reconexión no reproduce órdenes; requiere habilitar de nuevo.
