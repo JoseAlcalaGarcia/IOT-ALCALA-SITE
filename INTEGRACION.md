@@ -25,3 +25,6 @@ Voz: catálogo determinista, Groq transcribe sin segunda llamada, Gemini transcr
 
 ## Revisión 11
 Navegación compartida con iconos y salida; simulación local para cliente/invitado, sin POST de movimiento. El cliente conserva administración de sus adquisiciones y demos personales. El modelo 3D sigue siendo lectura WSS. Protección de frontend únicamente; falta autorización en FastAPI.
+
+## Revisión 12
+README consolidado como referencia vigente (las secciones anteriores son históricas). EXCAVAR/SOLTAR giran la pala continuamente alrededor de su articulación local Z en sentidos opuestos; el brazo queda fijo, una vuelta visual tarda cuatro segundos. Al desactivar se conserva el ángulo. Sin cambios en otros módulos. Prueba: `node --experimental-default-type=module tests/modelo-pala.mjs`. Renderizado real pendiente.

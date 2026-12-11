@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {bucketAngle, BUCKET_SPEED} from '../assets/js/modelo/bucket-motion.js';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+near(bucketAngle(0,'EXCAVAR',1),BUCKET_SPEED);
+near(bucketAngle(0,'SOLTAR',1),2*Math.PI-BUCKET_SPEED);
+let a=0;for(let i=0;i<80;i++)a=bucketAngle(a,'EXCAVAR',.05);
+near(Math.min(a,2*Math.PI-a),0);
+a=bucketAngle(.5,'EXCAVAR',.05);near(bucketAngle(a,'SOLTAR',.05),.5);
+for(const c of [null,'AVANZAR','LUZ','SONIDO'])near(bucketAngle(a,c,1),a);
+near(bucketAngle(a,'EXCAVAR',0),a);
+console.log('Pala: dirección, ciclo, inversión y detención correctos');
