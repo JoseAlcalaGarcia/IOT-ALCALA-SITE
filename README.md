@@ -193,3 +193,6 @@ LUZ conserva el mismo código lógico 9. Encender solicita activación; apagar d
 
 ### Revisión 15
 La cinemática se integra directamente en scene.js para evitar una dependencia de carga adicional. El renderizado inicia antes de conectar WSS.
+
+## Revisión 16
+Conexión inicial automática en gestos, sensores y voz; diagnóstico de bloqueo y recuperación explícita con DETENER para administrador. Se mantienen los permisos y la simulación local.
